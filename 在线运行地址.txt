@@ -1,0 +1,9 @@
+AP3 光照与纹理场景——光影小屋
+
+在线运行地址：
+https://siwaiguo.github.io/guo/
+
+GitHub 源码仓库：
+https://github.com/siwaiguo/guo
+
+使用最新版 Chrome 或 Edge 打开在线地址即可运行。

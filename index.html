@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>光影小屋 · AP3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="stage-card">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WEBGL 2.0 · AP3</p>
+          <h1>光影小屋</h1>
+        </div>
+        <div class="top-actions">
+          <span id="fpsBadge" class="badge">-- FPS</span>
+          <button id="saveShot" class="ghost-button">保存画面</button>
+          <button id="resetCamera" class="ghost-button">重置视角</button>
+        </div>
+      </header>
+
+      <div id="canvasWrap" class="canvas-wrap">
+        <canvas id="glCanvas" width="1100" height="720">
+          当前浏览器不支持 canvas。
+        </canvas>
+        <div class="canvas-tip">拖动旋转 · 滚轮缩放 · 单击物体选择</div>
+        <div id="webglError" class="error-panel" hidden></div>
+      </div>
+
+      <footer class="statusbar">
+        <span><i class="dot sun"></i>方向光</span>
+        <span><i class="dot lamp"></i>点光源</span>
+        <span><i class="dot selected"></i>当前选中：<strong id="selectedFooter">木箱</strong></span>
+      </footer>
+    </section>
+
+    <aside class="control-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">CONTROL PANEL</p>
+          <h2>场景参数</h2>
+        </div>
+        <button id="togglePanel" class="icon-button" title="折叠面板">−</button>
+      </div>
+
+      <div id="panelBody">
+        <section class="control-section">
+          <div class="section-title-row">
+            <h3>Phong 三分量</h3>
+            <span class="small-note">可分别关闭</span>
+          </div>
+          <label class="switch-row"><span><i class="swatch ambient"></i>环境光 Ambient</span><input id="ambientOn" type="checkbox" checked></label>
+          <label class="switch-row"><span><i class="swatch diffuse"></i>漫反射 Diffuse</span><input id="diffuseOn" type="checkbox" checked></label>
+          <label class="switch-row"><span><i class="swatch specular"></i>镜面反射 Specular</span><input id="specularOn" type="checkbox" checked></label>
+          <div class="preset-grid">
+            <button data-preset="ambient">只开环境</button>
+            <button data-preset="diffuse">只开漫反射</button>
+            <button data-preset="specular">只开镜面</button>
+            <button data-preset="all" class="active">全部开启</button>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-title-row">
+            <h3>选中物体材质</h3>
+            <span id="selectedName" class="selected-name">木箱</span>
+          </div>
+          <label class="control-row">
+            <span>漫反射颜色</span>
+            <input id="diffuseColor" type="color" value="#a86f3c">
+          </label>
+          <label class="range-row">
+            <span>环境光强度 <output id="ambientValue">0.22</output></span>
+            <input id="ambientStrength" type="range" min="0" max="1" step="0.01" value="0.22">
+          </label>
+          <label class="range-row">
+            <span>镜面强度 <output id="specularValue">0.35</output></span>
+            <input id="specularStrength" type="range" min="0" max="1.5" step="0.01" value="0.35">
+          </label>
+          <label class="range-row">
+            <span>高光指数 <output id="shininessValue">32</output></span>
+            <input id="shininess" type="range" min="2" max="128" step="1" value="32">
+          </label>
+        </section>
+
+        <section class="control-section">
+          <div class="section-title-row">
+            <h3>灯光与阴影</h3>
+            <label class="mini-toggle"><input id="shadowOn" type="checkbox" checked> 阴影</label>
+          </div>
+          <label class="range-row">
+            <span>点光源亮度 <output id="pointValue">1.25</output></span>
+            <input id="pointIntensity" type="range" min="0" max="2.5" step="0.05" value="1.25">
+          </label>
+          <label class="range-row">
+            <span>阴影范围 <output id="shadowAreaValue">9.0</output></span>
+            <input id="shadowArea" type="range" min="5" max="15" step="0.5" value="9">
+          </label>
+          <label class="range-row">
+            <span>深度偏移 <output id="biasValue">0.0025</output></span>
+            <input id="shadowBias" type="range" min="0.0002" max="0.012" step="0.0001" value="0.0025">
+          </label>
+          <label class="range-row">
+            <span>方向光角度 <output id="lightAngleValue">42°</output></span>
+            <input id="lightAngle" type="range" min="0" max="360" step="1" value="42">
+          </label>
+        </section>
+
+        <section class="control-section compact-section">
+          <label class="switch-row"><span>Blinn–Phong 对比模式</span><input id="blinnOn" type="checkbox"></label>
+          <label class="switch-row"><span>场景轻动画</span><input id="animateOn" type="checkbox" checked></label>
+        </section>
+
+        <div class="help-box">
+          <strong>快捷键</strong>
+          <span>1 / 2 / 3 / 4：切换光照组合</span>
+          <span>R：重置相机　B：切换 Blinn–Phong</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

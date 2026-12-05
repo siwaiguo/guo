@@ -1,11 +1,18 @@
 import { Renderer } from "./renderer.js";
+import { FallbackRenderer } from "./fallback.js";
 import { bindUI } from "./ui.js";
 
 const canvas = document.getElementById("glCanvas");
 const errorPanel = document.getElementById("webglError");
 
 try {
-  const renderer = new Renderer(canvas);
+  let renderer;
+  try {
+    renderer = new Renderer(canvas);
+  } catch (webglError) {
+    console.warn("WebGL 2.0 unavailable, using compatibility preview.", webglError);
+    renderer = new FallbackRenderer(canvas);
+  }
   bindUI(renderer);
 
   let lastFpsTime = performance.now(), frameCount = 0;
